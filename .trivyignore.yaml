@@ -152,6 +152,17 @@ vulnerabilities:
     statement: *grafana
     expired_at: 2027-01-31
 
+  # Grafana : bibliothèque OpenFGA.
+  - id: CVE-2026-137181
+    paths:
+      - usr/share/grafana/bin/grafana
+    statement: >-
+      OpenFGA 1.18.3 lié dans Grafana 13.1.10 ; le correctif est dans OpenFGA 1.23.0. Au 2026-12-01, aucune
+      version publiée de Grafana ne le porte : 13.1.11, 13.2.7 et 13.3.2 lient encore 1.18.3. La vulnérabilité
+      accorde un accès indu quand une requête d'autorisation expire. Grafana est ici en lecture seule et sans
+      compte (ADR 0016) : il n'a aucun droit à départager, et n'est joignable que par le Bastion.
+    expired_at: 2027-01-31
+
   # cert-manager et Kyverno : go-jose.
   - id: CVE-2026-116587
     paths:
