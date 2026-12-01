@@ -4,7 +4,7 @@
 generator:
   image:
     repository: ghcr.io/kzsxwsjuldvcbsqt/rtgre
-    tag: latest@sha256:839934494a12562111c6e5858c82792cd556230840169aac2eb57467f4c20d17
+    tag: latest@sha256:1d061b72d417251dc4b63480ff2f11a87201233ed400ea64fc11edc2c6e5440c
   # Une génération par heure, à l'heure de Paris.
   schedule: "7 * * * *"
   timeZone: Europe/Paris
