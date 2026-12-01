@@ -152,6 +152,17 @@ vulnerabilities:
     statement: *grafana
     expired_at: 2027-01-31
 
+  # Grafana : bibliothèque OpenFGA.
+  - id: CVE-2026-137181
+    paths:
+      - usr/share/grafana/bin/grafana
+    statement: >-
+      OpenFGA 1.18.3 lié dans Grafana 13.1.10 ; le correctif est dans OpenFGA 1.23.0. Au 2026-12-01, aucune
+      version publiée de Grafana ne le porte : 13.1.11, 13.2.7 et 13.3.2 lient encore 1.18.3. La vulnérabilité
+      accorde un accès indu quand une requête d'autorisation expire. Grafana est ici en lecture seule et sans
+      compte (ADR 0016) : il n'a aucun droit à départager, et n'est joignable que par le Bastion.
+    expired_at: 2027-01-31
+
   # cert-manager et Kyverno : go-jose.
   - id: CVE-2026-116587
     paths:
@@ -240,4 +251,29 @@ vulnerabilities:
     purls:
       - pkg:apk/alpine/libxml2
     statement: *postgres-libxml2
+    expired_at: 2027-01-31
+
+  # OpenSSL d'Alpine : serveur QUIC.
+  - id: CVE-2026-124709
+    purls:
+      - pkg:apk/alpine/libcrypto3
+      - pkg:apk/alpine/libssl3
+    statement: >-
+      Fuite mémoire du serveur QUIC d'OpenSSL : seul un processus qui sert du QUIC avec cette bibliothèque est
+      touché. Aucune image déployée ne le fait. nginx n'écoute qu'en HTTP sur 8080, derrière Traefik ;
+      PostgreSQL ne parle pas QUIC ; Traefik, Grafana et rclone sont des binaires Go, qui n'utilisent pas la
+      bibliothèque du système ; Umami tourne sous Node.js, sans écoute QUIC. Au 2026-12-01, aucune de ces
+      images n'est reconstruite avec le paquet corrigé d'Alpine (3.5.9-r2) : nginx 1.30.8, Traefik 3.7.20 et
+      Grafana 13.1.11 le portent encore, et PostgreSQL 18.7, rclone 1.76.0 et Umami 3.5.0 sont les dernières
+      versions publiées. L'image du site, elle, applique le correctif à sa construction.
+    expired_at: 2027-01-31
+
+  # Umami : cross-spawn.
+  - id: CVE-2026-137199
+    purls:
+      - pkg:npm/cross-spawn
+    statement: >-
+      Injection de commande quand cross-spawn lance un fichier de commandes par cmd.exe : la vulnérabilité
+      n'existe que sous Windows. Umami tourne dans un conteneur Linux. Umami 3.5.0 est la dernière version
+      publiée au 2026-12-01 et embarque cross-spawn 6.0.6 ; le correctif est dans 6.0.7.
     expired_at: 2027-01-31
