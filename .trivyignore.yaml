@@ -252,3 +252,28 @@ vulnerabilities:
       - pkg:apk/alpine/libxml2
     statement: *postgres-libxml2
     expired_at: 2027-01-31
+
+  # OpenSSL d'Alpine : serveur QUIC.
+  - id: CVE-2026-124709
+    purls:
+      - pkg:apk/alpine/libcrypto3
+      - pkg:apk/alpine/libssl3
+    statement: >-
+      Fuite mémoire du serveur QUIC d'OpenSSL : seul un processus qui sert du QUIC avec cette bibliothèque est
+      touché. Aucune image déployée ne le fait. nginx n'écoute qu'en HTTP sur 8080, derrière Traefik ;
+      PostgreSQL ne parle pas QUIC ; Traefik, Grafana et rclone sont des binaires Go, qui n'utilisent pas la
+      bibliothèque du système ; Umami tourne sous Node.js, sans écoute QUIC. Au 2026-12-01, aucune de ces
+      images n'est reconstruite avec le paquet corrigé d'Alpine (3.5.9-r2) : nginx 1.30.8, Traefik 3.7.20 et
+      Grafana 13.1.11 le portent encore, et PostgreSQL 18.7, rclone 1.76.0 et Umami 3.5.0 sont les dernières
+      versions publiées. L'image du site, elle, applique le correctif à sa construction.
+    expired_at: 2027-01-31
+
+  # Umami : cross-spawn.
+  - id: CVE-2026-137199
+    purls:
+      - pkg:npm/cross-spawn
+    statement: >-
+      Injection de commande quand cross-spawn lance un fichier de commandes par cmd.exe : la vulnérabilité
+      n'existe que sous Windows. Umami tourne dans un conteneur Linux. Umami 3.5.0 est la dernière version
+      publiée au 2026-12-01 et embarque cross-spawn 6.0.6 ; le correctif est dans 6.0.7.
+    expired_at: 2027-01-31
