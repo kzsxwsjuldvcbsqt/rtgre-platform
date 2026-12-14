@@ -33,8 +33,9 @@ spec:
       ports:
         - port: http
 ---
-# Le générateur ne sort que vers ADE, en HTTPS. Une politique de Cilium, car une NetworkPolicy
-# ne sait filtrer que des adresses, et celles d'ADE peuvent changer. Les requêtes DNS passent
+# Le générateur ne sort que vers ADE, en HTTPS, et vers le flux des menus du Crous, en HTTP. Une
+# politique de Cilium, car une NetworkPolicy ne sait filtrer que des adresses, et celles de ces
+# services peuvent changer. Les requêtes DNS passent
 # par le proxy de Cilium, qui apprend ainsi les adresses du nom autorisé.
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
@@ -63,11 +64,18 @@ spec:
           rules:
             dns:
               - matchName: {{ .Values.generator.adeHost }}
+              - matchName: {{ .Values.generator.crousHost }}
     - toFQDNs:
         - matchName: {{ .Values.generator.adeHost }}
       toPorts:
         - ports:
             - port: "443"
+              protocol: TCP
+    - toFQDNs:
+        - matchName: {{ .Values.generator.crousHost }}
+      toPorts:
+        - ports:
+            - port: "80"
               protocol: TCP
 ---
 # La tâche de conservation des journaux ne sort que vers l'API de Kubernetes.

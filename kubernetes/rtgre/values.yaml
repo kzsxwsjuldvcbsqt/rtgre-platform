@@ -14,8 +14,10 @@ generator:
   # Code de sortie du générateur quand ADE ne répond pas (os.EX_TEMPFAIL). La génération qui suit
   # un déploiement l'accepte : le site publié reste en place, et la génération horaire réessaie.
   unavailableExitCode: 75
-  # Seul service que le générateur a le droit de joindre.
+  # Seuls services que le générateur a le droit de joindre : ADE, en HTTPS, et le flux des menus
+  # du Crous Grenoble Alpes, que le Crous ne publie qu'en HTTP.
   adeHost: ade-uga-ro-vs.grenet.fr
+  crousHost: webservices-v2.crous-mobile.fr
   resources:
     requests:
       cpu: 50m
