@@ -5,8 +5,12 @@
 #
 #   scripts/ci/scan-images.sh
 #
-# Variable facultative :
+# Variables facultatives :
 #   IMAGE_PLATFORM   plateforme analysée (défaut : linux/arm64, celle des nœuds)
+#   SCAN_BASE        commit de comparaison : seules les images absentes de ce commit sont analysées.
+#                    Une pull request ne répond ainsi que des images qu'elle ajoute ou change, et une
+#                    faille publiée sur une image déjà en place ne bloque pas un changement sans
+#                    rapport. L'analyse de main, chaque semaine et à chaque fusion, reste complète.
 set -euo pipefail
 
 repo=$(git rev-parse --show-toplevel)
@@ -18,6 +22,12 @@ platform=${IMAGE_PLATFORM:-linux/arm64}
 skipped_files=usr/local/bin/gosu
 
 images=$("$repo/scripts/ci/list-chart-images.sh")
+if [ -n "${SCAN_BASE:-}" ]; then
+  base=$(mktemp -d)
+  trap 'git -C "$repo" worktree remove --force "$base"' EXIT
+  git -C "$repo" worktree add --quiet --detach "$base" "$SCAN_BASE"
+  images=$(comm -23 <(echo "$images" | sort) <(cd "$base" && scripts/ci/list-chart-images.sh | sort))
+fi
 failed=0
 count=0
 for image in $images; do
@@ -32,4 +42,4 @@ for image in $images; do
 done
 
 echo "$count images analysées, $failed en échec."
-[ "$count" -gt 0 ] && [ "$failed" -eq 0 ]
+{ [ -n "${SCAN_BASE:-}" ] || [ "$count" -gt 0 ]; } && [ "$failed" -eq 0 ]
