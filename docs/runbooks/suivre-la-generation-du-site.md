@@ -36,6 +36,7 @@ ssh -F ansible/.ssh/bastion.conf cp-1 kubectl -n rtgre delete job generation-man
 | Journal du Job | Cause | Que faire |
 | --- | --- | --- |
 | `Failed to fetch ADE calendar…` | ADE ne répond pas : le générateur a réessayé puis abandonné. | Rien : le site publié reste en place, l'heure suivante réessaie. Le site prévient lui-même ses visiteurs après douze heures sans mise à jour. |
+| `Restaurant menu unavailable…` | Le flux des menus du Crous n'a pas répondu. La génération continue : seule la page Épicéa dit que le menu est indisponible. | Rien si c'est passager. Si cela dure, vérifier que `generator.crousHost`, dans `kubernetes/rtgre/values.yaml`, est encore le nom du flux. |
 | `Another build is publishing…` | Une autre génération tenait le volume : la génération horaire et celle d'un déploiement se sont croisées. | Rien : Argo CD rejoue celle du déploiement, et la génération horaire revient l'heure suivante. Si l'erreur revient chaque heure, chercher un Job bloqué. |
 | Autre erreur Python | La réponse d'ADE ou la configuration du site a changé. | Corriger dans le dépôt rtgre. Le site publié reste en place en attendant. |
 
