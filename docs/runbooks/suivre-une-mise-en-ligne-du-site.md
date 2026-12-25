@@ -32,11 +32,11 @@ ssh -F ansible/.ssh/bastion.conf cp-1 kubectl -n rtgre get job rtgre-generator-s
 
 | Où cela s'arrête | Cause | Que faire |
 | --- | --- | --- |
-| Le workflow `Image` échoue avant de publier | Le site ne se construit pas, ou l'image porte une vulnérabilité. | Corriger dans le dépôt rtgre : rien n'a été publié. |
+| Le workflow `Image` échoue avant de publier | Le site ne se construit pas, ou l'image apporte une vulnérabilité que la précédente n'avait pas. | Corriger dans le dépôt rtgre : rien n'a été publié. |
 | Le travail « Image (promote to the platform) » est ignoré | La variable `PLATFORM_REPOSITORY` manque dans rtgre : la promotion n'est pas configurée. | « Recréer les applications », plus bas. En attendant, « Mettre en ligne à la main ». |
 | Ce travail, ou `Promote`, échoue en créant son jeton | L'application GitHub a été désinstallée, ou sa clé a été révoquée. | « Recréer les applications ». |
 | `Promote` répond « aucune signature de… » | L'image du registre n'est pas signée par le workflow `image.yml` de rtgre sur `main`. | Ne rien contourner. Chercher qui a publié cette image : registre du dépôt rtgre, exécutions du workflow `Image`. |
-| `Promote` échoue en attendant un contrôle | Un contrôle de la pull request a échoué deux fois. La pull request reste ouverte. | Lire le contrôle. S'il concerne l'image du site, corriger dans rtgre. S'il n'a pas de rapport, comme une vulnérabilité publiée dans une autre image, le traiter ici d'abord, puis « Relancer une promotion ». |
+| `Promote` échoue en attendant un contrôle | Un contrôle de la pull request a échoué deux fois. La pull request reste ouverte. | Lire le contrôle. S'il concerne l'image du site, corriger dans rtgre. Sinon, le traiter ici d'abord, puis « Relancer une promotion ». Une vulnérabilité publiée dans une autre image ne bloque pas ([ADR 0029](../adr/0029-ne-bloquer-que-sur-les-vulnerabilites-qu-un-changement-apporte.md)). |
 | `Promote` échoue à la fusion | `main` a avancé pendant les contrôles : la branche n'est plus à jour. | « Relancer une promotion » : elle repart de la pointe de `main`. |
 | La pull request est fusionnée, le site ne change pas | Argo CD n'a pas encore relu le dépôt, ou la génération a échoué. | Attendre cinq minutes : Argo CD relit le dépôt toutes les deux à trois minutes, et garde un moment en mémoire la révision qu'il a lue. Sinon, [rétablir l'application](retablir-une-application-argocd.md) ou [suivre la génération](suivre-la-generation-du-site.md). |
 
