@@ -25,6 +25,7 @@
   "commitMessageExtra": "vers {{#if isPinDigest}}{{{newDigestShort}}}{{else}}{{#if isMajor}}{{prettyNewMajor}}{{else}}{{#if isSingleVersion}}{{prettyNewVersion}}{{else}}{{#if newValue}}{{{newValue}}}{{else}}{{{newDigestShort}}}{{/if}}{{/if}}{{/if}}{{/if}}",
   "vulnerabilityAlerts": {
     "enabled": true,
+    "minimumReleaseAge": null,
     "schedule": [
       "at any time"
     ],
@@ -64,6 +65,17 @@
     }
   ],
   "packageRules": [
+    {
+      "description": "Correctifs et nouvelles empreintes : Renovate les fusionne lui-même, une fois tous les contrôles passés et sept jours après leur publication (ADR 0030)",
+      "matchUpdateTypes": [
+        "patch",
+        "digest"
+      ],
+      "automerge": true,
+      "platformAutomerge": false,
+      "minimumReleaseAge": "7 days",
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
     {
       "description": "Kubernetes et Cilium : une montée mineure ou majeure dépend de la matrice de compatibilité de Cilium (ADR 0009), elle attend une approbation dans le tableau de bord",
       "matchDepNames": [
@@ -235,6 +247,27 @@
         "minor"
       ],
       "enabled": false
+    },
+    {
+      "description": "Jamais de fusion automatique pour ce dont tout le reste dépend, ni pour l'infrastructure (ADR 0030)",
+      "matchDepNames": [
+        "kubernetes/kubernetes",
+        "cilium",
+        "argo-cd",
+        "traefik",
+        "kubernetes-sigs/gateway-api",
+        "kyverno",
+        "cert-manager",
+        "docker.io/library/postgres"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "Providers Terraform : leur effet se lit dans un plan, avant toute fusion (ADR 0030)",
+      "matchManagers": [
+        "terraform"
+      ],
+      "automerge": false
     }
   ]
 }
