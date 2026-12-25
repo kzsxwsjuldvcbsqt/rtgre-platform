@@ -10,8 +10,9 @@ misconfigurations:
 
 vulnerabilities:
   # Images déployées par les charts de kubernetes/ (scripts/ci/scan-images.sh). Chaque exception
-  # attend une version que l'éditeur n'a pas encore publiée : à l'échéance, l'analyse échoue de
-  # nouveau et l'exception est réexaminée. « paths » la limite aux binaires concernés.
+  # attend une version que l'éditeur n'a pas encore publiée : à l'échéance, la vulnérabilité revient
+  # dans l'analyse et l'exception est réexaminée. « paths » la limite aux binaires concernés. Une
+  # vulnérabilité HIGH n'en demande plus : elle est suivie sans bloquer (ADR 0029).
 
   # Go : bibliothèque standard et golang.org/x/net, dans presque toutes les images écrites en Go.
   - id: CVE-2026-97054
@@ -137,6 +138,17 @@ vulnerabilities:
     statement: *ksm
     expired_at: 2027-01-31
 
+  # Argo CD et kube-state-metrics : grpc-gateway.
+  - id: CVE-2026-37236
+    paths:
+      - kube-state-metrics
+      - usr/local/bin/argocd
+    statement: >-
+      Un en-tête change la méthode d'une requête, ce qui contourne un contrôle d'accès par méthode posé devant le
+      service. La plateforme n'en a aucun. Argo CD n'est joignable que par le Bastion, et kube-state-metrics ne
+      reçoit que Prometheus. Au 2026-12-25, la branche v1 que lie Argo CD, 3.6.7 compris, n'a pas de correctif.
+    expired_at: 2027-01-31
+
   # Grafana : module Tempo.
   - id: CVE-2026-21728
     paths:
@@ -199,6 +211,14 @@ vulnerabilities:
     paths:
       - usr/local/lib/node_modules/pnpm/dist/node_modules/undici/package.json
     statement: *umami-pnpm
+    expired_at: 2027-01-31
+  - id: CVE-2026-145650
+    paths:
+      - usr/local/lib/node_modules/pnpm/package.json
+    statement: >-
+      Écriture hors du magasin de pnpm à l'installation d'une dépendance piégée. Umami démarre et tourne sans
+      pnpm, n'installe rien à l'exécution et n'a aucune sortie vers Internet. Umami 3.5.1, dernière version publiée
+      au 2026-12-25, l'embarque encore.
     expired_at: 2027-01-31
   - id: CVE-2026-121707
     paths:
