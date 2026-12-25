@@ -17,7 +17,14 @@ oci compute compute-capacity-report create --compartment-id <OCID de la tenancy>
   --query 'data."shape-availabilities"[0]."availability-status"'
 ```
 
-La réponse attendue est `AVAILABLE`. Renvoyer ensuite les visiteurs sur GitHub Pages et attendre cinq minutes ([basculer-rtgre-fr](basculer-rtgre-fr.md)).
+La réponse attendue est `AVAILABLE`. Garder ensuite le certificat, pour le remettre dans le cluster neuf :
+
+```bash
+scripts/bastion-ssh-config.sh
+scripts/gateway-certificate.sh --save
+```
+
+La copie reste en mémoire sur le poste, clé privée comprise : ne pas fermer la session avant la fin. Renvoyer enfin les visiteurs sur GitHub Pages et attendre cinq minutes ([basculer-rtgre-fr](basculer-rtgre-fr.md)).
 
 ## 2. Recréer les nœuds
 
@@ -54,7 +61,7 @@ La dernière tâche du playbook attend que toutes les applications soient synchr
 ssh -F ansible/.ssh/bastion.conf cp-1 kubectl -n argocd get applications.argoproj.io
 ```
 
-Trois états sont normaux à ce stade : Alertmanager et Umami attendent leur Secret (étape 4), et le certificat attend le retour du DNS (étape 5).
+Trois états sont normaux à ce stade : Alertmanager et Umami attendent leur Secret (étape 4), et le certificat n'est pas encore remis (étape 5).
 
 ## 4. Rétablir ce qui ne vit pas dans le dépôt
 
@@ -68,9 +75,17 @@ Umami démarre alors sur une base neuve. Y rejouer la dernière sauvegarde : [sa
 
 Le mot de passe initial d'Argo CD est neuf : [acceder-a-argocd](acceder-a-argocd.md).
 
-## 5. Ramener les visiteurs, puis attendre le certificat
+## 5. Remettre le certificat, puis ramener les visiteurs
 
-L'ordre compte. Le certificat couvre `rtgre.fr` et `www.rtgre.fr`, que Let's Encrypt ne valide que s'ils désignent le cluster : **il ne peut pas exister avant le retour du DNS**. Vérifier d'abord que le cluster sert le site, sous le nom de test, sans regarder le certificat :
+```bash
+scripts/gateway-certificate.sh --restore
+```
+
+Le script attend la passerelle, remet le certificat gardé à l'étape 1 et vérifie qu'elle le sert pour chaque nom. Il efface ensuite sa copie. Ramener alors les visiteurs vers le cluster ([basculer-rtgre-fr](basculer-rtgre-fr.md)) : aucun ne voit d'erreur.
+
+### Sans copie du certificat
+
+C'est le cas après une perte imprévue. L'ordre s'inverse. Le certificat couvre `rtgre.fr` et `www.rtgre.fr`, que Let's Encrypt ne valide que s'ils désignent le cluster : **il ne peut pas exister avant le retour du DNS**. Vérifier d'abord que le cluster sert le site, sous le nom de test, sans regarder le certificat :
 
 ```bash
 curl -sk -o /dev/null -w '%{http_code}\n' https://test.rtgre.fr/
