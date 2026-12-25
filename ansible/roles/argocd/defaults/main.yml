@@ -24,4 +24,4 @@ argocd_workloads:
   - deployment/argocd-redis
 
 argocd_rollout_timeout: 600s
-argocd_sync_timeout: 600s
+argocd_sync_timeout: 900s

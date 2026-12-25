@@ -4,7 +4,7 @@ Recréer un nœud, ou les deux, puis remonter le cluster jusqu'au site servi. À
 
 Le dépôt décrit tout, sauf ce que cette procédure rétablit : la clé de déploiement d'Argo CD, le Secret du courrier des alertes, celui d'Umami et la destination de sa sauvegarde. Ce qui est perdu avec les nœuds : l'historique des métriques et des journaux, et les silences d'Alertmanager. L'historique d'audience, lui, se restaure depuis sa dernière sauvegarde.
 
-Le 22 novembre 2026, il a fallu quarante minutes, avec deux corrections en route (voir l'historique). Sans elles, une demi-heure devrait suffire : c'est une estimation, pas une mesure.
+De la destruction au retour des visiteurs, il a fallu quarante minutes le 22 novembre 2026, avec deux corrections en route, puis seize minutes le 25 décembre 2026, sans aucune (voir l'historique).
 
 ## 1. Avant de détruire
 
@@ -107,7 +107,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://rtgre.fr/
 scripts/alertmanager-email.sh --test
 ```
 
-Toutes les applications sont `Synced` et `Healthy`, le site répond 200 avec un certificat valide, et l'alerte d'essai arrive par courrier. Vérifier enfin que les volumes des nœuds sont chiffrés en transit, ce qu'Oracle n'a pas appliqué de lui-même à la recréation du 22 novembre 2026 :
+Toutes les applications sont `Synced` et `Healthy`, le site répond 200 avec un certificat valide, et l'alerte d'essai arrive par courrier. Vérifier enfin que les volumes des nœuds sont chiffrés en transit, ce qu'Oracle n'avait pas appliqué de lui-même à la recréation du 22 novembre 2026, et a appliqué à celle du 25 décembre :
 
 ```bash
 cd terraform/envs/prod && terraform plan -lock=false
@@ -120,3 +120,4 @@ Un plan vide le confirme. S'il annonce une modification en place des nœuds, lan
 | Date | Durée | Ce qui a coincé |
 | --- | --- | --- |
 | 2026-11-22 | 40 minutes de la destruction au site servi avec son certificat | Création refusée faute d'options de lancement complètes ; applications bloquées par leurs dépendances croisées ; certificat retardé par le cache DNS du cluster ([post-mortem](../postmortems/2026-11-22-certificat-invalide-apres-reconstruction.md)). Les trois sont corrigés dans le dépôt. |
+| 2026-12-25 | 16 minutes de la destruction au retour des visiteurs, 22 jusqu'aux douze applications synchronisées et saines | Rien n'a été corrigé en route. Le certificat gardé était servi avant le retour du DNS, et la sonde extérieure n'a relevé aucune erreur. Le contrôleur d'Argo CD a été arrêté quatre fois faute de mémoire, ce qui a retardé les dernières applications au-delà de l'attente du playbook. Sa limite et cette attente sont relevées dans le dépôt. |
