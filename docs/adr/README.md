@@ -33,3 +33,4 @@ Chaque fichier consigne une décision, son contexte et ses conséquences. La mé
 | [0027](0027-lancer-la-sonde-exterieure-par-un-minuteur.md) | Lancer la sonde extérieure par un minuteur | accepté |
 | [0028](0028-mettre-en-ligne-l-image-du-site-par-un-workflow-declenche.md) | Mettre en ligne l'image du site par un workflow déclenché | accepté ; complété par [0029](0029-ne-bloquer-que-sur-les-vulnerabilites-qu-un-changement-apporte.md) |
 | [0029](0029-ne-bloquer-que-sur-les-vulnerabilites-qu-un-changement-apporte.md) | Ne bloquer que sur les vulnérabilités qu'un changement apporte | accepté |
+| [0030](0030-fusionner-seules-les-mises-a-jour-correctives.md) | Fusionner seules les mises à jour correctives | accepté |
