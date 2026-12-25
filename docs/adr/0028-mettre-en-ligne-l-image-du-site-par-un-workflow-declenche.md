@@ -1,6 +1,6 @@
 # 0028. Mettre en ligne l'image du site par un workflow déclenché
 
-- Statut : accepté
+- Statut : accepté ; un contrôle rouge sans rapport ne bloque plus une mise en ligne ([0029](0029-ne-bloquer-que-sur-les-vulnerabilites-qu-un-changement-apporte.md))
 - Date : 2026-11-28
 
 ## Contexte
