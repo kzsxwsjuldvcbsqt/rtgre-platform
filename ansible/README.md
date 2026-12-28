@@ -11,7 +11,7 @@ mise install
 mise run ansible-deps
 ```
 
-`mise install` installe Python 3.13 et crée l'environnement virtuel `.venv`. `mise run ansible-deps` y installe ansible-core, ansible-lint, Molecule et le SDK Oracle aux versions de `requirements.txt`, puis les collections de `requirements.yml` dans `ansible/collections/`, qui n'est pas suivi par Git.
+`mise install` installe Python 3.13 et crée l'environnement virtuel `.venv`. `mise run ansible-deps` y installe ansible-core, ansible-lint, Molecule et le SDK Oracle aux versions de `requirements.txt`, puis les collections de `requirements.yml` dans `ansible/collections/`, qui n'est pas suivi par Git. Les collections viennent du dépôt de leur éditeur, sans passer par Ansible Galaxy ([ADR 0031](../docs/adr/0031-installer-les-collections-ansible-depuis-leur-depot.md)).
 
 Les commandes suivantes se lancent depuis ce dossier, pour que `ansible.cfg` soit pris en compte.
 

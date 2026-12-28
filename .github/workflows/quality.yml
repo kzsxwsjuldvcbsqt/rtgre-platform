@@ -43,7 +43,18 @@ jobs:
           key: pre-commit-${{ runner.os }}-${{ hashFiles('.pre-commit-config.yaml', 'mise.toml') }}
 
       - name: Install Ansible dependencies
-        run: mise run ansible-deps
+        run: mise run ansible-python
+
+      - name: Restore Ansible collections
+        id: collections
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ansible/collections
+          key: ansible-collections-${{ hashFiles('ansible/requirements.yml') }}
+
+      - name: Install Ansible collections
+        if: steps.collections.outputs.cache-hit != 'true'
+        run: mise run ansible-collections
 
       - name: Run all hooks
         env:

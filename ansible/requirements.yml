@@ -1,12 +1,24 @@
 # Collections Ansible, aux versions exactes. Installées par : mise run ansible-deps
+#
+# Elles viennent du dépôt Git de leur éditeur, et non de galaxy.ansible.com (ADR 0031). Leurs
+# dépendances ne sont pas installées d'office : celles qui servent sont listées ici.
 collections:
-  - name: ansible.posix
+  - name: https://github.com/ansible-collections/ansible.posix.git
+    type: git
     version: 2.2.2
-  - name: ansible.utils
-    version: 6.1.1
-  - name: community.docker
+  - name: https://github.com/ansible-collections/ansible.utils.git
+    type: git
+    version: v6.1.1
+  - name: https://github.com/ansible-collections/community.docker.git
+    type: git
     version: 5.4.0
-  - name: community.general
+  - name: https://github.com/ansible-collections/community.general.git
+    type: git
     version: 14.0.1
-  - name: oracle.oci
-    version: 5.5.0
+  # Dépendance de community.docker.
+  - name: https://github.com/ansible-collections/community.library_inventory_filtering.git
+    type: git
+    version: 1.1.5
+  - name: https://github.com/oracle/oci-ansible-collection.git
+    type: git
+    version: v5.5.0

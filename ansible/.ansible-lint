@@ -1,5 +1,8 @@
 ---
 profile: production
+# Les collections sont déjà installées (mise run ansible-deps) : sans cette ligne, ansible-lint les
+# réinstalle à chaque passage et cherche leurs dépendances sur galaxy.ansible.com.
+offline: true
 exclude_paths:
   - collections/
   - ../.venv/
