@@ -73,7 +73,7 @@ probes:
 # Alertes (ADR 0018). Les règles sont dans files/alerts.yaml.
 alerting:
   # Chaque alerte renvoie à un runbook de ce dossier.
-  runbookBaseUrl: https://github.com/kzsxwsjuldvcbsqt/rtgre-platform/blob/main/docs/runbooks
+  runbookBaseUrl: https://github.com/leoj-fr/rtgre-platform/blob/main/docs/runbooks
   email:
     # Serveur d'envoi d'Oracle, seule adresse qu'Alertmanager peut joindre hors du cluster, et
     # adresse d'expédition : sortie alert_mail de terraform/bootstrap.

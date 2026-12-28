@@ -99,7 +99,7 @@
     {
       "description": "Image du générateur de rtgre : le workflow Promote la met en ligne dès sa publication (ADR 0028). Renovate ne la propose pas, pour qu'il n'y ait qu'un seul chemin",
       "matchPackageNames": [
-        "ghcr.io/kzsxwsjuldvcbsqt/rtgre"
+        "ghcr.io/leoj-fr/rtgre"
       ],
       "enabled": false
     },

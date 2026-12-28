@@ -2,7 +2,7 @@
 
 ## Signaler une vulnérabilité
 
-N'ouvrez pas d'issue publique. Utilisez le [signalement privé de GitHub](https://github.com/kzsxwsjuldvcbsqt/rtgre-platform/security/advisories/new) (onglet Security, « Report a vulnerability »).
+N'ouvrez pas d'issue publique. Utilisez le [signalement privé de GitHub](https://github.com/leoj-fr/rtgre-platform/security/advisories/new) (onglet Security, « Report a vulnerability »).
 
 Décrivez la ressource ou le fichier concerné, les étapes pour reproduire le problème et son effet. Ne joignez jamais de secret, de clé ni d'extrait de state Terraform. Le signalement reste privé jusqu'à la publication du correctif.
 
@@ -12,7 +12,7 @@ Décrivez la ressource ou le fichier concerné, les étapes pour reproduire le p
 - ses workflows GitHub Actions et la fédération d'identité qui leur donne accès à Oracle Cloud ;
 - les machines et le cluster qu'il décrit, qui servent [rtgre.fr](https://rtgre.fr).
 
-Le site lui-même relève de [rtgre](https://github.com/kzsxwsjuldvcbsqt/rtgre/security/policy).
+Le site lui-même relève de [rtgre](https://github.com/leoj-fr/rtgre/security/policy).
 
 ## Secrets
 

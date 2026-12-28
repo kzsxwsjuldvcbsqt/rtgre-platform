@@ -47,5 +47,5 @@ load_balancer_proxy_protocol_enabled = true
 load_balancer_alarm = {
   pending_duration = "PT5M"
   repeat_duration  = "PT2H"
-  runbook_url      = "https://github.com/kzsxwsjuldvcbsqt/rtgre-platform/blob/main/docs/runbooks/site-injoignable.md"
+  runbook_url      = "https://github.com/leoj-fr/rtgre-platform/blob/main/docs/runbooks/site-injoignable.md"
 }

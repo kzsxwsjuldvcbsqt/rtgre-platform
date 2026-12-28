@@ -3,4 +3,4 @@
 # création de pod dans un espace de noms étiqueté (templates/signed-images.yaml).
 #
 # préfixe de l'image | identité du certificat de signature | émetteur OIDC
-ghcr.io/kzsxwsjuldvcbsqt/rtgre | https://github.com/kzsxwsjuldvcbsqt/rtgre/.github/workflows/image.yml@refs/heads/main | https://token.actions.githubusercontent.com
+ghcr.io/leoj-fr/rtgre | https://github.com/leoj-fr/rtgre/.github/workflows/image.yml@refs/heads/main | https://token.actions.githubusercontent.com

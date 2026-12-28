@@ -1,6 +1,6 @@
 ---
 galaxy_info:
-  author: kzsxwsjuldvcbsqt
+  author: leoj-fr
   role_name: hardening
   namespace: rtgre_platform
   description: Socle de sécurité des nœuds Ubuntu de la plateforme (SSH, pare-feu, mises à jour, noyau).

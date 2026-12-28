@@ -1,7 +1,7 @@
 # Dépôt que suit Argo CD. Il y accède en SSH avec une clé de déploiement en lecture seule,
 # que le rôle Ansible argocd crée à l'amorçage.
 repository:
-  url: git@github.com:kzsxwsjuldvcbsqt/rtgre-platform.git
+  url: git@github.com:leoj-fr/rtgre-platform.git
   revision: main
   # Dossier des charts de la plateforme dans le dépôt.
   path: kubernetes

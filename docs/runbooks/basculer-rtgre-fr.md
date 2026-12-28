@@ -72,7 +72,7 @@ Le retour arrière a ensuite été joué pour de vrai : 9 secondes pour que la z
 - **Le secours s'use** : le certificat que GitHub Pages détient pour rtgre.fr ne se renouvelle que si le nom désigne GitHub. Après son expiration, un retour vers GitHub Pages afficherait une erreur de certificat le temps que GitHub en obtienne un nouveau, de quelques minutes à une heure. Sa date se lit ainsi, tant que le site est sur GitHub Pages, ou dans les réglages Pages du dépôt rtgre :
 
 ```bash
-gh api repos/kzsxwsjuldvcbsqt/rtgre/pages --jq .https_certificate.expires_at
+gh api repos/leoj-fr/rtgre/pages --jq .https_certificate.expires_at
 ```
 
 - **Le site n'a pas d'IPv6 sur le cluster.** Un visiteur en IPv6 seul, sans passerelle vers IPv4, ne peut pas l'atteindre. C'est rare, et sans effet sur les autres.
