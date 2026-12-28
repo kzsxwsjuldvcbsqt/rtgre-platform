@@ -29,7 +29,7 @@ generator:
 web:
   image:
     repository: docker.io/library/nginx
-    tag: 1.30.7-alpine-slim@sha256:8c950211a641ec5b23f265450517001f6bcca533666120ebe36cb4cff3d00a55
+    tag: 1.30.9-alpine-slim@sha256:2192246648c6f5e77d39051cc572201eca0eb006a4bad0347eeab4768415b682
   # Utilisateur nginx de l'image.
   user: 101
   port: 8080
