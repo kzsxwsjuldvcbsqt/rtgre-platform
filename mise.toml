@@ -24,13 +24,19 @@ _.python.venv = { path = ".venv", create = true }
 
 [tasks.ansible-deps]
 description = "Installe les dépendances Python et les collections Ansible aux versions figées"
+run = [{ task = "ansible-python" }, { task = "ansible-collections" }]
+
+[tasks.ansible-python]
+description = "Installe les dépendances Python d'Ansible aux versions figées"
+run = "uv pip install --quiet -r ansible/requirements.txt"
+
+[tasks.ansible-collections]
+description = "Installe les collections Ansible aux versions figées, depuis leur dépôt Git"
 # Limite la recherche des collections au projet : sinon une copie ailleurs sur le poste suffit à
 # faire sauter l'installation dans ansible/collections.
 env = { ANSIBLE_COLLECTIONS_PATH = "ansible/collections" }
-run = [
-  "uv pip install --quiet -r ansible/requirements.txt",
-  "ansible-galaxy collection install --upgrade -r ansible/requirements.yml -p ansible/collections",
-]
+# --no-deps : chercher les dépendances d'une collection interroge galaxy.ansible.com.
+run = "ansible-galaxy collection install --upgrade --no-deps -r ansible/requirements.yml -p ansible/collections"
 
 [tasks.images-scan]
 description = "Analyse avec Trivy chaque image déployée par les charts de kubernetes/"
