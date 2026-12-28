@@ -40,7 +40,9 @@ argo-cd:
         cpu: 100m
         memory: 256Mi
       limits:
-        memory: 768Mi
+        # Sur un cluster neuf, il synchronise toutes les applications à la fois. À 768 Mi, il a été
+        # arrêté quatre fois faute de mémoire pendant la reconstruction du 25 décembre 2026.
+        memory: 1536Mi
 
   repoServer:
     resources:

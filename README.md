@@ -17,7 +17,7 @@ Servir un site statique ne demande pas un cluster Kubernetes. GitHub Pages le fa
 
 Elle ne prétend pas à plus :
 
-- **Pas de haute disponibilité.** Un plan de contrôle, un nœud de travail, une région. Redémarrer le nœud de travail coupe le site trois minutes ([ADR 0023](docs/adr/0023-redemarrer-les-noeuds-seuls-la-nuit.md)), et tout reconstruire a pris quarante minutes ([runbook](docs/runbooks/reconstruire-la-plateforme.md)).
+- **Pas de haute disponibilité.** Un plan de contrôle, un nœud de travail, une région. Redémarrer le nœud de travail coupe le site trois minutes ([ADR 0023](docs/adr/0023-redemarrer-les-noeuds-seuls-la-nuit.md)), et tout reconstruire a pris seize minutes ([runbook](docs/runbooks/reconstruire-la-plateforme.md)).
 - **Pas dimensionnée pour la charge.** Deux nœuds d'un cœur et 6 Go chacun, la limite de l'offre gratuite d'Oracle ([ADR 0002](docs/adr/0002-heberger-sur-oracle-cloud-always-free.md)). C'est très au-delà du trafic du site, mais rien ne s'adapte de lui-même à une affluence.
 - **Un seul exploitant.** Les approbations, les mots de passe et la réponse aux alertes reposent sur une personne.
 - **Des données que l'on accepte de perdre.** Les métriques et les journaux vivent sur le nœud de travail et disparaissent avec lui ([ADR 0011](docs/adr/0011-stocker-sur-des-volumes-locaux-statiques.md)). Seul l'historique d'audience est sauvegardé ailleurs ([ADR 0026](docs/adr/0026-sauvegarder-la-base-d-umami-avec-l-identite-des-noeuds.md)).
