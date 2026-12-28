@@ -1,6 +1,6 @@
 ---
 galaxy_info:
-  author: kzsxwsjuldvcbsqt
+  author: leoj-fr
   role_name: cilium
   namespace: rtgre_platform
   description: Installe le CNI Cilium à partir de son chart Helm, rendu sur le poste de contrôle.

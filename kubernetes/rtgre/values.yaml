@@ -3,8 +3,8 @@
 # (kubernetes/kyverno/files/signed-images.txt), puis par le cluster à chaque création de pod.
 generator:
   image:
-    repository: ghcr.io/kzsxwsjuldvcbsqt/rtgre
-    tag: latest@sha256:69d01ff2bce6b11b040bf72b0097043e11a9e84c3e3eb57386f3b07cdf520647
+    repository: ghcr.io/leoj-fr/rtgre
+    tag: latest@sha256:0ee91acede0e0ab1d3a7324df3cbf0678f052d2ed58eaad49698a3b4058c77ca
   # Une génération par heure, à l'heure de Paris.
   schedule: "7 * * * *"
   timeZone: Europe/Paris

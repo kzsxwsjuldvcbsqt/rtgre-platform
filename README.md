@@ -1,13 +1,13 @@
 # rtgre-platform
 
-[![Quality](https://github.com/kzsxwsjuldvcbsqt/rtgre-platform/actions/workflows/quality.yml/badge.svg)](https://github.com/kzsxwsjuldvcbsqt/rtgre-platform/actions/workflows/quality.yml)
-[![Terraform](https://github.com/kzsxwsjuldvcbsqt/rtgre-platform/actions/workflows/terraform.yml/badge.svg)](https://github.com/kzsxwsjuldvcbsqt/rtgre-platform/actions/workflows/terraform.yml)
-[![Ansible](https://github.com/kzsxwsjuldvcbsqt/rtgre-platform/actions/workflows/ansible.yml/badge.svg)](https://github.com/kzsxwsjuldvcbsqt/rtgre-platform/actions/workflows/ansible.yml)
-[![Security](https://github.com/kzsxwsjuldvcbsqt/rtgre-platform/actions/workflows/security.yml/badge.svg)](https://github.com/kzsxwsjuldvcbsqt/rtgre-platform/actions/workflows/security.yml)
+[![Quality](https://github.com/leoj-fr/rtgre-platform/actions/workflows/quality.yml/badge.svg)](https://github.com/leoj-fr/rtgre-platform/actions/workflows/quality.yml)
+[![Terraform](https://github.com/leoj-fr/rtgre-platform/actions/workflows/terraform.yml/badge.svg)](https://github.com/leoj-fr/rtgre-platform/actions/workflows/terraform.yml)
+[![Ansible](https://github.com/leoj-fr/rtgre-platform/actions/workflows/ansible.yml/badge.svg)](https://github.com/leoj-fr/rtgre-platform/actions/workflows/ansible.yml)
+[![Security](https://github.com/leoj-fr/rtgre-platform/actions/workflows/security.yml/badge.svg)](https://github.com/leoj-fr/rtgre-platform/actions/workflows/security.yml)
 
 Infrastructure de [rtgre.fr](https://rtgre.fr), décrite en code : provisionnement avec Terraform, configuration avec Ansible, cluster Kubernetes monté avec kubeadm et déploiement en GitOps.
 
-Le site lui-même est développé dans le dépôt [rtgre](https://github.com/kzsxwsjuldvcbsqt/rtgre). Ce dépôt ne contient que ce qui le fait tourner. rtgre construit, signe et publie l'image de son générateur sur `ghcr.io/kzsxwsjuldvcbsqt/rtgre` ; la plateforme la déploie par son empreinte, après vérification de sa signature. Le schéma de la chaîne de livraison est dans le [README de rtgre](https://github.com/kzsxwsjuldvcbsqt/rtgre#chaîne-de-livraison).
+Le site lui-même est développé dans le dépôt [rtgre](https://github.com/leoj-fr/rtgre). Ce dépôt ne contient que ce qui le fait tourner. rtgre construit, signe et publie l'image de son générateur sur `ghcr.io/leoj-fr/rtgre` ; la plateforme la déploie par son empreinte, après vérification de sa signature. Le schéma de la chaîne de livraison est dans le [README de rtgre](https://github.com/leoj-fr/rtgre#chaîne-de-livraison).
 
 rtgre.fr est servi par cette plateforme depuis le 21 novembre 2026. GitHub Pages reste en secours : la zone DNS y revient en changeant une valeur ([runbook](docs/runbooks/basculer-rtgre-fr.md)).
 

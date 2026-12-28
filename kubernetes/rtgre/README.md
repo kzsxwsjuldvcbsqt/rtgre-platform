@@ -1,6 +1,6 @@
 # rtgre
 
-Le site [rtgre.fr](https://rtgre.fr), tel que le cluster le génère et le sert. Le code du site vit dans le dépôt [rtgre](https://github.com/kzsxwsjuldvcbsqt/rtgre), qui publie l'image de son générateur.
+Le site [rtgre.fr](https://rtgre.fr), tel que le cluster le génère et le sert. Le code du site vit dans le dépôt [rtgre](https://github.com/leoj-fr/rtgre), qui publie l'image de son générateur.
 
 ```mermaid
 flowchart LR

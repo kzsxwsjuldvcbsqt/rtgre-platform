@@ -1,6 +1,6 @@
 ---
 galaxy_info:
-  author: kzsxwsjuldvcbsqt
+  author: leoj-fr
   role_name: kubernetes_node
   namespace: rtgre_platform
   description: Prépare un nœud Ubuntu pour kubeadm (noyau, containerd, paquets Kubernetes).

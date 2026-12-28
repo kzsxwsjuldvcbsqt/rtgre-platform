@@ -1,6 +1,6 @@
 # Contribuer à rtgre-platform
 
-Ce guide décrit la façon de travailler sur le dépôt. Les mêmes règles s'appliquent à [rtgre](https://github.com/kzsxwsjuldvcbsqt/rtgre), le site déployé par cette plateforme.
+Ce guide décrit la façon de travailler sur le dépôt. Les mêmes règles s'appliquent à [rtgre](https://github.com/leoj-fr/rtgre), le site déployé par cette plateforme.
 
 ## Préparer le poste
 

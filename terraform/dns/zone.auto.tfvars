@@ -25,7 +25,7 @@ site_served_by = "cluster"
 github_pages = {
   ipv4       = ["185.199.108.153", "185.199.109.153", "185.199.110.153", "185.199.111.153"]
   ipv6       = ["2606:50c0:8000::153", "2606:50c0:8001::153", "2606:50c0:8002::153", "2606:50c0:8003::153"]
-  www_target = "kzsxwsjuldvcbsqt.github.io."
+  www_target = "leoj-fr.github.io."
 }
 
 # Autres enregistrements, écrits tels quels.

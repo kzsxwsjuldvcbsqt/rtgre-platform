@@ -1,6 +1,6 @@
 # Suivre une mise en ligne du site
 
-Une modification fusionnée dans le dépôt [rtgre](https://github.com/kzsxwsjuldvcbsqt/rtgre) arrive sur rtgre.fr sans intervention ([ADR 0028](../adr/0028-mettre-en-ligne-l-image-du-site-par-un-workflow-declenche.md)). Elle passe par cinq étapes, une dizaine de minutes en tout :
+Une modification fusionnée dans le dépôt [rtgre](https://github.com/leoj-fr/rtgre) arrive sur rtgre.fr sans intervention ([ADR 0028](../adr/0028-mettre-en-ligne-l-image-du-site-par-un-workflow-declenche.md)). Elle passe par cinq étapes, une dizaine de minutes en tout :
 
 | Étape | Où | Durée habituelle |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ Mesuré le 28 novembre 2026, du lancement du workflow `Image` au site généré 
 ## Voir où en est une mise en ligne
 
 ```bash
-gh run list --repo kzsxwsjuldvcbsqt/rtgre --workflow image.yml --branch main --limit 3
+gh run list --repo leoj-fr/rtgre --workflow image.yml --branch main --limit 3
 gh run list --workflow promote.yml --limit 3
 gh pr list --state all --search "head:chore/image-" --limit 3
 ssh -F ansible/.ssh/bastion.conf cp-1 kubectl -n argocd get applications.argoproj.io rtgre
@@ -100,8 +100,8 @@ Pour chacune :
    Pour l'application de déclenchement :
 
    ```bash
-   gh variable set PLATFORM_TRIGGER_APP_CLIENT_ID --repo kzsxwsjuldvcbsqt/rtgre --env platform --body "<Client ID>"
-   gh secret set PLATFORM_TRIGGER_APP_PRIVATE_KEY --repo kzsxwsjuldvcbsqt/rtgre --env platform < <fichier .pem>
+   gh variable set PLATFORM_TRIGGER_APP_CLIENT_ID --repo leoj-fr/rtgre --env platform --body "<Client ID>"
+   gh secret set PLATFORM_TRIGGER_APP_PRIVATE_KEY --repo leoj-fr/rtgre --env platform < <fichier .pem>
    ```
 
 4. Supprimer le fichier `.pem` du poste.

@@ -1,6 +1,6 @@
 ---
 galaxy_info:
-  author: kzsxwsjuldvcbsqt
+  author: leoj-fr
   role_name: kubeadm
   namespace: rtgre_platform
   description: Initialise le plan de contrôle avec kubeadm et y joint les nœuds de travail.
